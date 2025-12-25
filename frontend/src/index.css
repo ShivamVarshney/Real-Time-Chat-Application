@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+body{
+    background: url(../public/th.jpg);
+    background-size:cover ;
+    background-position: center;
+    background-repeat:no-repeat ;
+}
+
+::-webkit-scrollbar{
+/* Customise the scrollbar width */
+width: 6px;
+}
+
+::-webkit-scrollbar-track{
+    /* Customise the scrollbar track */
+    background-color: aliceblue;
+
+}
+
+::-webkit-scrollbar-thumb{
+    /* Customise the scrollbar thumb */
+    background:#1b1b1b;
+    border-radius: 10;
+}

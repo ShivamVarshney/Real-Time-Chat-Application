@@ -1,0 +1,43 @@
+import React from "react";
+import SendInput from "./SendInput";
+import Messages from "./Messages";
+
+function MessageContainer() {
+  return (
+    <div className="w-[550px]  relative h-[510px] mb-8">
+      <div className=" hover:text-gray-900">
+        {/* User Card */}
+        <div
+          className="flex items-center gap-3 px-4 py-2
+                   
+                   border border-white/30
+                   bg-white/10
+                   backdrop-blur-md
+                   hover:bg-white hover:text-gray-900
+                   transition cursor-pointer"
+        >
+          {/* Avatar */}
+          <div className="relative w-10 h-10 shrink-0">
+            <img
+              src="https://up.yimg.com/ib/th/id/OIP.xrZIEhpJrAdGTbuBh8JHOQHaJy?pid=Api&rs=1&c=1&qlt=95&w=85&h=112"
+              alt="userProfile"
+              className="w-10 h-10 rounded-full object-cover"
+            />
+            {/* Online dot */}
+            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-gray-800"></span>
+          </div>
+
+          {/* Name */}
+          <span className="text-sm font-medium text-white hover:text-gray-900">
+            Username
+          </span>
+        </div>
+      </div>
+      <Messages/>
+      <SendInput className='mb-5'/>
+      
+    </div>
+  );
+}
+
+export default MessageContainer;
