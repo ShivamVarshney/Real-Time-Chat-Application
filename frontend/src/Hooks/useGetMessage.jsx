@@ -14,10 +14,10 @@ function useGetMessage() {
         axios.defaults.withCredentials = true;
 
         const res = await axios.get(
-          `/api/v1/message/${selectedUser._id}`
+          `/api/v1/message/${selectedUser?._id}`
         );
 
-        console.log("MESSAGES:", res.data);
+        console.log("MESSAGES:", res);
       } catch (error) {
         console.log("GET MESSAGE ERROR:", error.response?.data || error.message);
       }

@@ -1,32 +1,32 @@
 import React from "react";
 
 import { useDispatch, useSelector } from "react-redux";
-//import { setSelectedUser } from "../Redux/userSlice";
+import { setSelectedUser } from "../Redux/userSlice";
 
-function OtherUser(props) {
+function OtherUser({user}) {
    const fallback ='https://up.yimg.com/ib/th/id/OIP.xrZIEhpJrAdGTbuBh8JHOQHaJy?pid=Api&rs=1&c=1&qlt=95&w=85&h=112';
-  const user = props.user;
-  // const dispatch = useDispatch();
-  // const {selectedUser}=useSelector(store=>store.user)
+  
+  const dispatch = useDispatch();
+  const {selectedUser}=useSelector(store=>store.user)
 
-  // const selectedUserHandler = (user) => {
-  //   dispatch(setSelectedUser(user));
-  // };
+  const selectedUserHandler = (user) => {
+    dispatch(setSelectedUser(user));
+  };
   return (
     <div className="px-1 py-1">
       {/* User Card */}
-      <div
-        // onClick={() => selectedUserHandler(user)}
-        className=" flex items-center gap-3 px-4 py-2
-                    
-                   border border-white/30
-                   bg-gray-600
-                   backdrop-blur-md
-                   hover:bg-white
-                  
-                   
-                   transition cursor-pointer"
-      >
+   <div
+  onClick={() => selectedUserHandler(user)}
+  className={`flex items-center gap-3 px-4 py-2
+    ${selectedUser?._id === user?._id ? "bg-zinc-200" : ""}
+    border border-white/30
+    bg-gray-600
+    backdrop-blur-md
+    hover:bg-white
+    transition
+    cursor-pointer`}
+>
+
         {/* Avatar */}
        
         <div className="relative w-10 h-10 shrink-0">
