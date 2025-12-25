@@ -1,10 +1,11 @@
 import axios from "axios";
 import { useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { setMessages } from "../Redux/messageSlice";
 
 function useGetMessage() {
   const { selectedUser } = useSelector((store) => store.user);
-
+  const dispatch=useDispatch()
   useEffect(() => {
     // 🛑 jab tak user select na ho
     if (!selectedUser?._id) return;
@@ -18,6 +19,7 @@ function useGetMessage() {
         );
 
         console.log("MESSAGES:", res);
+        dispatch(setMessages(res.data))
       } catch (error) {
         console.log("GET MESSAGE ERROR:", error.response?.data || error.message);
       }
