@@ -1,8 +1,10 @@
 import React from "react";
 import SendInput from "./SendInput";
 import Messages from "./Messages";
+import { useSelector } from "react-redux";
 
 function MessageContainer() {
+  const {selectedUser}=useSelector(store=>store.user)
   return (
     <div className="w-[550px]  relative h-[510px] mb-8">
       <div className=" hover:text-gray-900">
@@ -19,7 +21,7 @@ function MessageContainer() {
           {/* Avatar */}
           <div className="relative w-10 h-10 shrink-0">
             <img
-              src="https://up.yimg.com/ib/th/id/OIP.xrZIEhpJrAdGTbuBh8JHOQHaJy?pid=Api&rs=1&c=1&qlt=95&w=85&h=112"
+              src={selectedUser?.profilePhoto ? selectedUser?.profilePhoto :"https://up.yimg.com/ib/th/id/OIP.xrZIEhpJrAdGTbuBh8JHOQHaJy?pid=Api&rs=1&c=1&qlt=95&w=85&h=112"}
               alt="userProfile"
               className="w-10 h-10 rounded-full object-cover"
             />
@@ -29,7 +31,7 @@ function MessageContainer() {
 
           {/* Name */}
           <span className="text-sm font-medium text-white hover:text-gray-900">
-            Username
+           {selectedUser?.fullName}
           </span>
         </div>
       </div>

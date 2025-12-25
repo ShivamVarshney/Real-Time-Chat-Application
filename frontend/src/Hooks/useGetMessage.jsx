@@ -19,9 +19,10 @@ function useGetMessage() {
         );
 
         console.log("MESSAGES:", res);
-        dispatch(setMessages(res.data))
+        dispatch(setMessages(res.data.messages))
       } catch (error) {
         console.log("GET MESSAGE ERROR:", error.response?.data || error.message);
+         dispatch(setMessages([])); 
       }
     };
 

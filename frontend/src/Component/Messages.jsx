@@ -5,16 +5,23 @@ import { useSelector } from "react-redux";
 
 function Messages() {
   useGetMessage();
+
   const { messages } = useSelector((store) => store.message);
-console.log("message",messages)
-  if (!messages) return;
+
+  if (!messages) return null;
+
   return (
     <div className="px-4 flex-1 overflow-auto py-2 h-[500px]">
-      {messages?.map((message) => {
-        return <Message key={message._id} message={message} />;
-      })}
+      {
+        messages.map((message)=>{
+          return (
+            <Message key={message._id} message={message}/>
+          )
+        })
+      }
     </div>
   );
 }
 
 export default Messages;
+

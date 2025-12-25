@@ -1,41 +1,58 @@
-import React from 'react'
+import React, { useEffect, useRef } from "react";
+import { useSelector } from "react-redux";
 
-const Message = () => {
+const Message = ({ message }) => {
+  const scroll = useRef();
+  const { authUser, selectedUser } = useSelector((store) => store.user);
+
+  useEffect(() => {
+    scroll.current?.scrollIntoView({ behavior: "smooth" });
+  }, [message]);
+
+  const isSender = authUser?._id === message?.senderId;
+
   return (
-    <div className="flex justify-end mb-4">
-      {/* Message container */}
-      <div className="flex items-end gap-2 max-w-[75%]">
+    <div
+      ref={scroll}
+      className={`flex mb-4 ${
+        isSender ? "justify-end" : "justify-start"
+      }`}
+    >
+      <div
+        className={`flex items-end gap-2 max-w-[75%] ${
+          isSender ? "flex-row-reverse" : "flex-row"
+        }`}
+      >
+        {/* Profile Photo (ALWAYS FIRST) */}
+        <img
+          src={isSender ? authUser?.profilePhoto : selectedUser?.profilePhoto}
+          alt="profile"
+          className="w-10 h-10 rounded-full object-cover shrink-0"
+        />
 
-        {/* Message bubble */}
+        {/* Message Bubble */}
         <div>
-          {/* Header */}
-          <div className="flex items-center justify-end gap-2 mb-1">
-            
-            <span className="text-xs text-gray-400 text-white">
-              12:45
-            </span>
+          <div
+            className={`flex mb-1 ${
+              isSender ? "justify-end" : "justify-start"
+            }`}
+          >
+            <span className="text-xs  ">12:45</span>
           </div>
 
-          {/* Bubble */}
-          <div className="bg-blue-600 text-white px-4 py-2 rounded-2xl rounded-br-sm">
-            You were the Chosen One!
+          <div
+            className={`px-4 py-2 rounded-2xl text-sm text-blue-700 bg-amber-400 ${
+              isSender
+                ? "bg-blue-600 text-white rounded-br-sm"
+                : "bg-gray-200 text-black rounded-bl-sm"
+            }`}
+          >
+            {message?.message}
           </div>
-
-          {/* Footer */}
-          
         </div>
-
-        {/* Avatar */}
-        <div className="w-10 h-10 shrink-0">
-           <img
-            src="https://up.yimg.com/ib/th/id/OIP.xrZIEhpJrAdGTbuBh8JHOQHaJy?pid=Api&rs=1&c=1&qlt=95&w=85&h=112"
-            alt="userProfile"
-            className="w-10 h-10 rounded-full object-cover "
-          />
-        </div>
-
       </div>
     </div>
   );
-}
+};
+
 export default Message;
