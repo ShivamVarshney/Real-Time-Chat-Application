@@ -1,10 +1,15 @@
-import React from "react";
+import React, { useEffect } from "react";
 import SendInput from "./SendInput";
 import Messages from "./Messages";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import {setSelectedUser} from '../Redux/userSlice'
 
 function MessageContainer() {
   const {selectedUser}=useSelector(store=>store.user)
+  const dispatch=useDispatch()
+  useEffect(()=>{
+    return () => dispatch(setSelectedUser(null))
+  },[])
   return (
     <>
     {
@@ -40,10 +45,12 @@ function MessageContainer() {
       </div>
       <Messages/>
       <SendInput className='mb-5'/>
-      
+        
     </div>
       ):(
-        <h1>Lets conversation start</h1>
+        <div className="w-[550px]  flex relative h-[510px] mb-8 justify-center items-center text-4xl " >
+          <h1>Lets conversation start</h1>
+        </div>
       )
     }
     </>

@@ -1,12 +1,17 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { BiSearchAlt2 } from 'react-icons/bi'
 import toast from 'react-hot-toast'
 import MultipleOtherUser from './MultipleOtherUser'
 import axios from 'axios'
 import{ useNavigate } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { setOtherUsers } from '../Redux/userSlice'
 
 function Sidebar() {
+  const [search,setSearch]=useState("")
+  const {OtherUsers} = useSelector(store=>store.user)
   const navigate=useNavigate()
+  const diaspatch=useDispatch()
   const LogOutHandler=async()=>{
     try {
       const res=await axios.get(`/api/v1/user/logOut`)
@@ -16,10 +21,23 @@ function Sidebar() {
       console.log(error)
     }
   }
+  const searchSubmitHandler=(e)=>{
+    e.preventDefault()
+    
+    const conversationUser=OtherUsers?.find((user)=>user.fullName.toLowerCase().includes(search.toLowerCase()))
+    if(conversationUser){
+      diaspatch(setOtherUsers([conversationUser]))
+    }
+    else{
+         toast.error("User not found")
+    }
+  }
   return (
     <div className="p-3 border-r border-slate-500 flex flex-col h-[610px] py-2 w-[300px]">
-      <form className="flex items-center  ">
+      <form className="flex items-center  " onSubmit={searchSubmitHandler}>
         <input
+        value={search}
+        onChange={(e)=>setSearch(e.target.value)}
           type="text"
           placeholder="Search..."
           className="input input-bordered w-full  bg-white py-2"
