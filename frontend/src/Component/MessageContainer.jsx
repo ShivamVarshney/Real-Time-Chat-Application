@@ -6,7 +6,10 @@ import { useSelector } from "react-redux";
 function MessageContainer() {
   const {selectedUser}=useSelector(store=>store.user)
   return (
-    <div className="w-[550px]  relative h-[510px] mb-8">
+    <>
+    {
+      selectedUser !== null ? (
+        <div className="w-[550px]  relative h-[510px] mb-8">
       <div className=" hover:text-gray-900">
         {/* User Card */}
         <div
@@ -39,6 +42,11 @@ function MessageContainer() {
       <SendInput className='mb-5'/>
       
     </div>
+      ):(
+        <h1>Lets conversation start</h1>
+      )
+    }
+    </>
   );
 }
 
