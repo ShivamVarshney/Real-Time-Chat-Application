@@ -12,6 +12,7 @@ const userSlice=createSlice({
         setAuthUser:(state,action)=>{
             state.authUser= action.payload
         },
+        
         setOtherUsers:(state, action)=>{
             state.OtherUsers=action.payload
         },

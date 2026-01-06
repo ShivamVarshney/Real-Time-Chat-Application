@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {setSelectedUser} from '../Redux/userSlice'
 
 function MessageContainer() {
-  const {selectedUser}=useSelector(store=>store.user)
+  const {selectedUser,authUser}=useSelector(store=>store.user)
   const dispatch=useDispatch()
   useEffect(()=>{
     return () => dispatch(setSelectedUser(null))
@@ -49,6 +49,7 @@ function MessageContainer() {
     </div>
       ):(
         <div className="w-[550px]  flex relative h-[510px] mb-8 justify-center items-center text-4xl " >
+          <h1 >Hi,{authUser?.fullName}</h1>
           <h1>Lets conversation start</h1>
         </div>
       )

@@ -4,6 +4,7 @@ import { useSelector } from "react-redux";
 const Message = ({ message }) => {
   const scroll = useRef(null);
   const { authUser, selectedUser } = useSelector((store) => store.user);
+  
 
   useEffect(() => {
     scroll.current?.scrollIntoView({ behavior: "smooth" });
@@ -12,7 +13,7 @@ const Message = ({ message }) => {
   // 🔥 sender check (VERY IMPORTANT)
   const isSender =
     String(authUser?._id) === String(message?.senderId);
-    console.log(authUser)
+   
 
   return (
     <div

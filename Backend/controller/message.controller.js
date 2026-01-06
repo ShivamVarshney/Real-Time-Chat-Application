@@ -44,14 +44,14 @@ export const getMessage = async (req, res) => {
     try {
         const receiverId = req.params.id;
         const senderId = req.userId;
-        console.log("receiver",receiverId)
-        console.log("sender",senderId)
+       // console.log("receiver",receiverId)
+        //console.log("sender",senderId)
 
         const conversation = await Conversation.findOne({
             participants: { $all: [senderId, receiverId] }
         })
         .populate("messages");  // <-- FIXED
-        console.log(conversation)
+        //console.log(conversation)
 
         if (!conversation) {
             return res.status(200).json({

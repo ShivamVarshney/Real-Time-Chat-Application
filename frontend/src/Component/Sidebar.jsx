@@ -5,7 +5,7 @@ import MultipleOtherUser from './MultipleOtherUser'
 import axios from 'axios'
 import{ useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
-import { setOtherUsers } from '../Redux/userSlice'
+import {  setOtherUsers} from '../Redux/userSlice'
 
 function Sidebar() {
   const [search,setSearch]=useState("")
@@ -24,9 +24,9 @@ function Sidebar() {
   const searchSubmitHandler=(e)=>{
     e.preventDefault()
     
-    const conversationUser=OtherUsers?.find((user)=>user.fullName.toLowerCase().includes(search.toLowerCase()))
-    if(conversationUser){
-      diaspatch(setOtherUsers([conversationUser]))
+    const conversationUser=OtherUsers?.filter((user)=>user.fullName.toLowerCase().includes(search.toLowerCase()))
+    if(conversationUser.length >0){
+      diaspatch(setOtherUsers(conversationUser))
     }
     else{
          toast.error("User not found")
