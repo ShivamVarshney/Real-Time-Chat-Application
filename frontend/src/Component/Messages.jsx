@@ -6,6 +6,7 @@ import useGetRealTimeMessage from "../Hooks/useGetRealTimeMessage";
 
 function Messages() {
   useGetRealTimeMessage()
+  useGetMessage()
 
   const { messages } = useSelector((store) => store.message);
 

@@ -1,11 +1,17 @@
 import { Conversation } from "../models/conversation.model.js"
 import {Message} from '../models/message.model.js'
-import {getReceiverSocketId,io} from '../socket/socket.js'
+import {getReceiverSocketId,getSocketId,io} from '../socket/socket.js'
 export const sendMessage = async (req, res) => {
   try {
     const senderId = req.userId;        // ✅ string
     const receiverId = req.params.id; 
     const {message}=req.body // ✅ string
+    if (typeof message !== 'string' || message.trim() === '') {
+      return res.status(400).json({
+        success: false,
+        message: 'Message text is required'
+      })
+    }
 
     //console.log("senderId:", senderId);
    // console.log("receiverId:", receiverId);
@@ -33,8 +39,14 @@ export const sendMessage = async (req, res) => {
     // Socket IO
 
     const receiverSocketId=getReceiverSocketId(receiverId)
+    const senderSocketId=getSocketId(senderId)
+    console.log('receiverSocketId:', receiverSocketId, 'senderSocketId:', senderSocketId)
     if(receiverSocketId){
-      io.to(receiverSocketId).emit("newMessage",newMessage)   // one way communication means only sender and receiver 
+      io.to(receiverSocketId).emit("newMessage",newMessage)
+    }
+    // also emit to sender socket (helps ensure sender UI updates via socket and aids debugging)
+    if(senderSocketId){
+      io.to(senderSocketId).emit("newMessage",newMessage)
     }
     res.status(201).json({
       newMessage

@@ -2,10 +2,11 @@ import axios from "axios";
 import React, { useRef, useState } from "react";
 import{ IoSend }from 'react-icons/io5'
 import { useDispatch, useSelector } from "react-redux";
+import { setMessages } from "../Redux/messageSlice";
 
 function SendInput() {
   
-  const [message,setMessages]=useState("")
+  const [message,setMessage]=useState("")
   const dispatch=useDispatch()
   const {selectedUser}=useSelector(store=>store.user)
   const {messages}=useSelector(store=>store.message)
@@ -23,7 +24,7 @@ function SendInput() {
     } catch (error) {
       console.log(error)
     }
-   setMessages("")
+   setMessage("")
     
   }
   return (
@@ -33,7 +34,7 @@ function SendInput() {
       type="text"
       placeholder="Send a message..."
       value={message}
-      onChange={(e)=>setMessages(e.target.value)}
+      onChange={(e)=>setMessage(e.target.value)}
       className="w-full p-3 pr-10 text-sm rounded-lg
                  bg-gray-600 text-white border border-zinc-600"
     />
