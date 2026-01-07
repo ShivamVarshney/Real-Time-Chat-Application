@@ -19,7 +19,13 @@ function useGetMessage() {
         );
 
         console.log("MESSAGES:", res);
-        dispatch(setMessages(res.data.messages))
+        // normalize message ids to strings so UI comparisons are consistent
+        const normalized = (res.data.messages || []).map((m) => ({
+          ...m,
+          senderId: m?.senderId?._id ? String(m.senderId._id) : String(m.senderId),
+          receiverId: m?.receiverId?._id ? String(m.receiverId._id) : String(m.receiverId),
+        }));
+        dispatch(setMessages(normalized))
       } catch (error) {
         console.log("GET MESSAGE ERROR:", error.response?.data || error.message);
          dispatch(setMessages([])); 
