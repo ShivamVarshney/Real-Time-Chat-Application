@@ -8,6 +8,9 @@ export default function initSocket(server) {
       credentials: true,
     },
   });
+  export const getReceiverSocketId=(receiverId)=>{
+    return userSocketMap[receiverId]
+  }
 
   const userSocketMap={}       // {userId->socketId} show active or inactive user
 

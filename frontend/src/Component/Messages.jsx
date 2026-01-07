@@ -2,9 +2,10 @@ import React from "react";
 import Message from "./Message";
 import useGetMessage from "../Hooks/useGetMessage";
 import { useSelector } from "react-redux";
+import useGetRealTimeMessage from "../Hooks/useGetRealTimeMessage";
 
 function Messages() {
-  useGetMessage();
+  useGetRealTimeMessage()
 
   const { messages } = useSelector((store) => store.message);
 

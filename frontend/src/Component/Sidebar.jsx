@@ -5,7 +5,7 @@ import MultipleOtherUser from './MultipleOtherUser'
 import axios from 'axios'
 import{ useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
-import {  setOtherUsers} from '../Redux/userSlice'
+import {  setAuthUser, setOtherUsers} from '../Redux/userSlice'
 
 function Sidebar() {
   const [search,setSearch]=useState("")
@@ -17,6 +17,7 @@ function Sidebar() {
       const res=await axios.get(`/api/v1/user/logOut`)
       navigate('/login')
       toast.success("Logged out Successfully")
+      diaspatch(setAuthUser(null))
     } catch (error) {
       console.log(error)
     }

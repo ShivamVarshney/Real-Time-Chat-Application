@@ -1,5 +1,6 @@
 import { Conversation } from "../models/conversation.model.js"
 import {Message} from '../models/message.model.js'
+import {getReceiverSocketId,io} from '../socket/socket.js'
 export const sendMessage = async (req, res) => {
   try {
     const senderId = req.userId;        // ✅ string
@@ -28,6 +29,13 @@ export const sendMessage = async (req, res) => {
     }
 
     await conversation.save()
+
+    // Socket IO
+
+    const receiverSocketId=getReceiverSocketId(receiverId)
+    if(receiverSocketId){
+      io.to(receiverSocketId).emit("newMessage",newMessage)   // one way communication means only sender and receiver 
+    }
     res.status(201).json({
       newMessage
      });
