@@ -10,8 +10,38 @@ const Message = ({ message }) => {
     scroll.current?.scrollIntoView({ behavior: "smooth" });
   }, [message]);
 
-  // sender check: `message.senderId` is normalized to a string by hooks
-  const isSender = String(authUser?._id) === String(message?.senderId);
+  // Normalize sender/receiver ids (handle object or string shapes)
+  const senderId = message?.senderId?._id ?? message?.senderId;
+  const receiverId = message?.receiverId?._id ?? message?.receiverId;
+  const authId = String(authUser?._id ?? "");
+  const selectedId = String(selectedUser?._id ?? "");
+
+  // Robust determination of whether the current user is the sender.
+  // Priority: explicit sender match -> receiver match -> fallbacks for swapped/missing fields.
+  let isSender = false;
+  if (senderId) {
+    isSender = String(senderId) === authId;
+  } else if (receiverId) {
+    // if sender missing, deduce by receiver: if receiver is selectedUser, auth must have sent it
+    isSender = String(receiverId) === selectedId;
+  }
+
+  // additional fallbacks
+  if (!isSender) {
+    if (receiverId && String(receiverId) === authId) isSender = false;
+    if (senderId && String(senderId) === selectedId) isSender = false;
+    if (receiverId && String(receiverId) === selectedId) isSender = true;
+  }
+
+  // debug: log ids to help diagnose rendering side issues
+  // eslint-disable-next-line no-console
+  console.log(
+    "MessageDebug -> authUserId:", authId,
+    "selectedUserId:", selectedId,
+    "senderId:", senderId,
+    "receiverId:", receiverId,
+    "isSender:", isSender
+  );
    
 
   return (

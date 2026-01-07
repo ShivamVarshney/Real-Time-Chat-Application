@@ -4,7 +4,8 @@ import { setMessages } from "../Redux/messageSlice";
 
 const useGetRealTimeMessage = () => {
   const { socket } = useSelector((store) => store.socket);
-  const {messages}=useSelector((store) => store.message);
+  const { messages } = useSelector((store) => store.message);
+  const { authUser, selectedUser } = useSelector((store) => store.user);
   const dispatch = useDispatch();
   useEffect(() => {
     socket?.on("newMessage", (newMessage) => {
@@ -22,7 +23,17 @@ const useGetRealTimeMessage = () => {
       if (created.receiverId && typeof created.receiverId !== "string") {
         created.receiverId = String(created.receiverId);
       }
-      dispatch(setMessages([...messages, created]));
+      // only append if this message belongs to the currently open conversation
+      const authId = String(authUser?._id ?? "");
+      const selectedId = String(selectedUser?._id ?? "");
+      const belongsToOpenConversation = (
+        (created.senderId === authId && created.receiverId === selectedId) ||
+        (created.senderId === selectedId && created.receiverId === authId)
+      );
+
+      if (belongsToOpenConversation) {
+        dispatch(setMessages([...messages, created]));
+      }
     });
   }, [socket,setMessages,messages]);
 };
