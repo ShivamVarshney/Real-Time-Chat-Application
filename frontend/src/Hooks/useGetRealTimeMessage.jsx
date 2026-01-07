@@ -8,7 +8,15 @@ const useGetRealTimeMessage = () => {
   const dispatch = useDispatch();
   useEffect(() => {
     socket?.on("newMessage", (newMessage) => {
-      dispatch(setMessages([...messages,newMessage]));
+      const created = { ...newMessage };
+      // normalize senderId if nested or object
+      if (created.senderId && typeof created.senderId === "object" && created.senderId._id) {
+        created.senderId = String(created.senderId._id);
+      }
+      if (created.senderId && typeof created.senderId !== "string") {
+        created.senderId = String(created.senderId);
+      }
+      dispatch(setMessages([...messages, created]));
     });
   }, [socket,setMessages,messages]);
 };

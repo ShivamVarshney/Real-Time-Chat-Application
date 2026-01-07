@@ -11,8 +11,12 @@ const Message = ({ message }) => {
   }, [message]);
 
   // 🔥 sender check (VERY IMPORTANT)
-  const isSender =
-    String(authUser?._id) === String(message?.senderId);
+  // message.senderId may be a string or an object {_id: string}
+  const messageSenderId = message?.senderId?._id ?? message?.senderId;
+  // debug to verify values while testing
+  // eslint-disable-next-line no-console
+  console.log("Message render ids -> auth:", authUser?._id, "msgSender:", messageSenderId);
+  const isSender = String(authUser?._id) === String(messageSenderId);
    
 
   return (

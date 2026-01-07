@@ -8,7 +8,7 @@ function SendInput() {
   
   const [message,setMessage]=useState("")
   const dispatch=useDispatch()
-  const {selectedUser}=useSelector(store=>store.user)
+  const {selectedUser, authUser}=useSelector(store=>store.user)
   const {messages}=useSelector(store=>store.message)
   const onSubmitHandler=async(e)=>{
     e.preventDefault()
@@ -20,11 +20,18 @@ function SendInput() {
         withCredentials:true
       })
       console.log(res)
-      dispatch(setMessages([...messages,res?.data?.newMessage]))
+      // ensure the message stored locally has correct senderId (some responses may embed differently)
+      const created = res?.data?.newMessage || {};
+      if (!created.senderId && authUser?._id) created.senderId = String(authUser._id);
+      // normalize senderId if it's an object like {_id: '...'}
+      if (created.senderId && typeof created.senderId === 'object' && created.senderId._id) {
+        created.senderId = String(created.senderId._id);
+      }
+      dispatch(setMessages([...messages, created]))
     } catch (error) {
       console.log(error)
     }
-   setMessage("")
+  setMessage("")
     
   }
   return (
