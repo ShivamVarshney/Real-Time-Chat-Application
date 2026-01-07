@@ -3,9 +3,11 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Home from "./Component/Home";
 import Signup from "./Component/Signup";
 import Login from "./Component/Login";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import io from "socket.io-client"; // ✅ FIXED
+import { setSocket } from "./Redux/socketSlice";
+import { setOnlineUsers } from "./Redux/userSlice";
 
 const router = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -14,17 +16,29 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
-  const [socket, setSocket] = useState(null);
   const { authUser } = useSelector((store) => store.user);
+  const { socket } = useSelector((store) => store.socket);
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    if(authUser){
-      const socket=io('http://localhost:4000',{
+    if (authUser) {
+      const socket = io("http://localhost:4000", {
+        query: {
+          userId: authUser._id,
+        },
+      });
+      dispatch(setSocket(socket));
 
-      })
-      setSocket(socket)
+      socket.on("getOnlineUsers", (onlineUsers) => {
+        dispatch(setOnlineUsers(onlineUsers));
+      }); // jo soccket file se data aya h io.emit ke jariye
+      return () => socket.close(); // disconnected call karega
+    } else {
+      if (socket) {
+        socket.close();
+        dispatch(setSocket(null));
+      }
     }
-    
   }, [authUser]);
 
   return (

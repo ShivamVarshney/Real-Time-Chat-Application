@@ -7,7 +7,8 @@ function OtherUser({user}) {
    const fallback ='https://up.yimg.com/ib/th/id/OIP.xrZIEhpJrAdGTbuBh8JHOQHaJy?pid=Api&rs=1&c=1&qlt=95&w=85&h=112';
   
   const dispatch = useDispatch();
-  const {selectedUser}=useSelector(store=>store.user)
+  const {selectedUser,onlineUsers}=useSelector(store=>store.user)
+  const isOnline=onlineUsers.includes(user._id)   // show active user or not
 
   const selectedUserHandler = (user) => {
     dispatch(setSelectedUser(user));
@@ -29,7 +30,7 @@ function OtherUser({user}) {
 
         {/* Avatar */}
        
-        <div className="relative w-10 h-10 shrink-0">
+        <div className={`relative w-10 h-10 shrink-0 ${isOnline ? 'online' : " "}`}>
          
           <img
             src={user?.profilePhoto || fallback}
