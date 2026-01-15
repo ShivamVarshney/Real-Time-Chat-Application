@@ -5,8 +5,8 @@ import Signup from "./Component/Signup";
 import Login from "./Component/Login";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import io from "socket.io-client"; // ✅ FIXED
-import { setSocket } from "./Redux/socketSlice";
+import io from "socket.io-client";
+import { setSocketClient, clearSocketClient } from "./socketClient";
 import { setOnlineUsers } from "./Redux/userSlice";
 
 const router = createBrowserRouter([
@@ -17,7 +17,6 @@ const router = createBrowserRouter([
 
 function App() {
   const { authUser } = useSelector((store) => store.user);
-  const { socket } = useSelector((store) => store.socket);
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -27,19 +26,22 @@ function App() {
           userId: authUser._id,
         },
       });
-      dispatch(setSocket(socket));
+      // keep socket instance outside redux
+      setSocketClient(socket);
 
       socket.on("getOnlineUsers", (onlineUsers) => {
         dispatch(setOnlineUsers(onlineUsers));
-      }); // jo soccket file se data aya h io.emit ke jariye
-      return () => socket.close(); // disconnected call karega
+      });
+
+      return () => {
+        socket.close?.();
+        clearSocketClient();
+      };
     } else {
-      if (socket) {
-        socket.close();
-        dispatch(setSocket(null));
-      }
+      // if user logged out, clear any existing client
+      clearSocketClient();
     }
-  }, [authUser]);
+  }, [authUser, dispatch]);
 
   return (
     <div className="p-4 h-screen flex items-center justify-center">

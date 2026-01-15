@@ -1,15 +1,18 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const socketSlice=createSlice({
-    name:"socket",
-    initialState:{
-        socket:null
+const socketSlice = createSlice({
+    name: "socket",
+    initialState: {
+        connected: false,
+        socketId: null,
     },
-    reducers:{
-        setSocket:(state,action)=>{
-            state.socket=action.payload;
-        }
-    }
-})
-export const {setSocket} =socketSlice.actions
-export default socketSlice.reducer
+    reducers: {
+        setSocketConnected: (state, action) => {
+            state.connected = !!action.payload;
+            state.socketId = action.payload || null;
+        },
+    },
+});
+
+export const { setSocketConnected } = socketSlice.actions;
+export default socketSlice.reducer;

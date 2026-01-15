@@ -1,14 +1,19 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setMessages } from "../Redux/messageSlice";
+import { getSocketClient } from "../socketClient";
 
 const useGetRealTimeMessage = () => {
-  const { socket } = useSelector((store) => store.socket);
+  // socket client stored outside redux to avoid non-serializable state
+  const socket = getSocketClient();
   const { messages } = useSelector((store) => store.message);
   const { authUser, selectedUser } = useSelector((store) => store.user);
   const dispatch = useDispatch();
   useEffect(() => {
-    socket?.on("newMessage", (newMessage) => {
+    const s = getSocketClient();
+    if (!s) return;
+
+    const handler = (newMessage) => {
       const created = { ...newMessage };
       // normalize senderId and receiverId to string
       if (created.senderId && typeof created.senderId === "object" && created.senderId._id) {
@@ -34,8 +39,11 @@ const useGetRealTimeMessage = () => {
       if (belongsToOpenConversation) {
         dispatch(setMessages([...messages, created]));
       }
-    });
-  }, [socket,setMessages,messages]);
+    };
+
+    s.on("newMessage", handler);
+    return () => s.off && s.off("newMessage", handler);
+  }, [dispatch, messages, authUser, selectedUser]);
 };
 
 export default useGetRealTimeMessage;

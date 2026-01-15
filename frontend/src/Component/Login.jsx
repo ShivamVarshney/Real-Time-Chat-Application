@@ -29,7 +29,7 @@ function Login() {
         // console.log(res)
         if(res.data.success){
          navigate('/')
-          toast.success(`Welcome back ${user.fullName}`)
+          toast.success(`Welcome back ${user.userName}`)
           dispatch(setAuthUser(res.data))
         }
       } catch (error) {

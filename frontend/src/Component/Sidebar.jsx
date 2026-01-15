@@ -22,6 +22,8 @@ function Sidebar() {
       console.log(error)
     }
   }
+
+  // search bar ka
   const searchSubmitHandler=(e)=>{
     e.preventDefault()
     
@@ -34,7 +36,7 @@ function Sidebar() {
     }
   }
   return (
-    <div className="p-3 border-r border-slate-500 flex flex-col h-[610px] py-2 w-[300px]">
+    <div className="p-3 border-r  flex flex-col border-slate-500 h-[610px] py-2 w-[300px]">
       <form className="flex items-center  " onSubmit={searchSubmitHandler}>
         <input
         value={search}

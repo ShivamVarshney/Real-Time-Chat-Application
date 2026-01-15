@@ -5,11 +5,12 @@ import { useDispatch, useSelector } from "react-redux";
 import {setSelectedUser} from '../Redux/userSlice'
 
 function MessageContainer() {
-  const {selectedUser,authUser}=useSelector(store=>store.user)
+  const { selectedUser, authUser, onlineUsers } = useSelector((store) => store.user);
+  const isOnline = (onlineUsers || []).includes(selectedUser?._id);
   const dispatch=useDispatch()
-  useEffect(()=>{
-    return () => dispatch(setSelectedUser(null))
-  },[])
+  // useEffect(()=>{
+  //   return () => dispatch(setSelectedUser(null))
+  // },[])
   return (
     <>
     {
@@ -34,7 +35,9 @@ function MessageContainer() {
               className="w-10 h-10 rounded-full object-cover"
             />
             {/* Online dot */}
+            {isOnline && (
             <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-gray-800"></span>
+          )}
           </div>
 
           {/* Name */}
